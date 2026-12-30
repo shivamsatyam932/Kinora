@@ -15,7 +15,7 @@ export default {async fetch(req,env){
  const url=new URL(req.url),path=url.pathname;let setCookie=null;
  const json=(status,data)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...(setCookie?{'Set-Cookie':setCookie}:{})}});
  try{
- if(!path.startsWith('/api/')){let p=path==='/'?'/index.html':path;if(Object.hasOwn(BINARY,p))return new Response(Uint8Array.from(atob(BINARY[p]),x=>x.charCodeAt(0)),{headers:{'Content-Type':contentType(p),'Cache-Control':'public,max-age=86400','X-Content-Type-Options':'nosniff'}});if(!Object.hasOwn(ASSETS,p)){if(p.includes('.'))return new Response('Not found',{status:404});p='/index.html';}return new Response(ASSETS[p],{headers:{'Content-Type':contentType(p),'Cache-Control':p==='/index.html'?'no-cache':'public,max-age=3600','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});}
+ if(!path.startsWith('/api/')){let p=path==='/'?'/index.html':path;if(Object.hasOwn(BINARY,p))return new Response(Uint8Array.from(atob(BINARY[p]),x=>x.charCodeAt(0)),{headers:{'Content-Type':contentType(p),'Cache-Control':'public,max-age=86400','X-Content-Type-Options':'nosniff'}});if(!Object.hasOwn(ASSETS,p)){if(p.includes('.'))return new Response('Not found',{status:404});p='/index.html';}return new Response(ASSETS[p],{headers:{'Content-Type':contentType(p),'Cache-Control':p==='/index.html'||p==='/app.js'||p==='/styles.css'?'no-cache':'public,max-age=3600','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});}
  if(req.method==='POST'&&req.headers.get('Origin')&&new URL(req.headers.get('Origin')).origin!==url.origin)throw fail('Cross-origin write denied.',403);
  const db=env.DB;if(!db)throw fail('Hosted database is not configured.',503);
  const id=req.headers.get('Cookie')?.match(/(?:^|;\s*)kinora=([a-f0-9]{64})(?:;|$)/)?.[1];
@@ -25,7 +25,7 @@ export default {async fetch(req,env){
  const mode=url.searchParams.get('mode')||'demo';
  if(path==='/api/state'&&req.method==='GET'){const ctx=await ctxFor(db,sess,mode);return json(200,{state:filtered(ctx.s,ctx.actor),actor:ctx.actor,role:ctx.role,account:await accountInfo(db,sess),invite:ctx.invite,ai:false});}
  if(req.method!=='POST')throw fail('Not found.',404);
- if(Number(req.headers.get('Content-Length'))>7*1024*1024)throw fail('Upload too large.',413);const raw=await req.text();if(raw.length>7*1024*1024)throw fail('Upload too large.',413);let a;try{a=JSON.parse(raw||'{}')}catch{throw fail('Invalid JSON.')}
+ if(Number(req.headers.get('Content-Length'))>7*1024*1024)throw fail('Upload too large.',413);const raw=await req.text();if(raw.length>7*1024*1024)throw fail('Upload too large.',413);let a;try{a=JSON.parse(raw||'{}')}catch{throw fail('Invalid JSON.')}if(!a||typeof a!=='object'||Array.isArray(a))throw fail('Expected a JSON object.');
  if(path==='/api/auth'){
  if(a.action==='signup'||a.action==='login'){
  const email=str(a.email,180).toLowerCase(),password=String(a.password||'').slice(0,128),name=str(a.name,80);if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<8)throw fail('Valid email and an 8+ character password required.');

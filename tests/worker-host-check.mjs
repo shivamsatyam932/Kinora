@@ -36,3 +36,34 @@ test('automatic request matching, explicit notification, scheduling and photo st
  assert.equal(r.status,200);assert.equal(r.state.resources[0].photos[0],photo);assert.equal(r.state.resources[0].model,'Sample model');
  const asset=await worker.fetch(new Request('https://kinora.test/photos/laptop.webp'),{DB:db});assert.equal(asset.status,200);assert.equal(asset.headers.get('Content-Type'),'image/webp');assert.equal(new Uint8Array(await asset.arrayBuffer()).slice(0,4).join(','),'82,73,70,70');
 });
+
+test('broader judge workflows: edit/delete, malformed input, matching, campaign and competing reservations',async()=>{
+ const c=client(),other=client(); await c('state'); await other('state');
+ for(const mode of ['Offer','Lend','Exchange','Volunteer']){
+   let r=await c('action',{type:'offer',title:'QA '+mode,description:'Test listing',category:'Skills',quantity:1,resourceMode:mode});assert.equal(r.status,200);const id=r.state.resources[0].id;
+   assert.equal(r.state.resources[0].mode,mode);
+   r=await c('action',{type:'edit',id,title:'Updated '+mode,description:'Updated description'});assert.equal(r.state.resources[0].title,'Updated '+mode);
+   assert.equal((await c('action',{type:'remove',id})).status,200);
+ }
+ assert.equal((await c('action',null)).status,400);
+ assert.equal((await c('action',{type:'offer',title:'Invalid',category:'Other',quantity:-1})).status,400);
+ let r=await c('action',{type:'plan',needId:'n2'});const p=r.state.plans[0];assert.equal(p.contributions[0].resourceId,'ride');
+ assert.equal((await c('action',{type:'plan',needId:'n2'})).status,409);
+ await c('action',{type:'invite',id:p.id});await c('action',{type:'consent',id:p.id,resourceId:'ride',accept:true});
+ assert.equal((await c('action',{type:'schedulePlan',id:p.id,when:'invalid'})).status,400);
+ assert.equal((await c('action',{type:'schedulePlan',id:p.id,when:'2027-01-08T09:30'})).status,200);
+ r=await c('action',{type:'completePlan',id:p.id});assert.equal(r.state.needs.find(n=>n.id==='n2').status,'Resolved');
+ assert.equal((await c('action',{type:'plan',needId:'n2'})).status,409);
+ assert.equal((await c('action',{type:'completePlan',id:p.id})).status,409);
+ r=await c('action',{type:'campaign',title:'Forecast response',category:'Education',target:5});const camp=r.state.campaigns[0].id;
+ await c('action',{type:'publishCampaign',id:camp});await c('action',{type:'contribute',id:camp,quantity:2});
+ r=await c('action',{type:'contribute',id:camp,quantity:3});assert.equal(r.state.campaigns[0].status,'Completed');
+ const results=await Promise.all([c('action',{type:'reserve',id:'tools',quantity:1}),c('action',{type:'reserve',id:'tools',quantity:1})]);
+ assert.deepEqual(results.map(x=>x.status).sort(),[200,409]);
+ r=await c('action',{type:'message',to:'maya',text:'QA message'});assert.equal(r.state.messages[0].text,'QA message');
+ r=await c('action',{type:'saveSimulation',supply:15,demand:40,households:100,volunteers:4,policy:'balanced'});assert.equal(r.state.scenarios[0].result.optimized.fulfilled,15);
+ r=await c('action',{type:'preferences',language:'hi',motion:false,consent:false});assert.equal(r.state.preferences.language,'hi');
+ assert.equal((await other('state')).state.needs.find(n=>n.id==='n2').status,'Open');
+ assert.equal((await c('state')).state.needs.find(n=>n.id==='n2').status,'Resolved');
+ await c('reset',{});assert.equal((await c('state')).state.needs.find(n=>n.id==='n2').status,'Open');
+});
