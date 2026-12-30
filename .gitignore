@@ -1,0 +1,8 @@
+node_modules/
+data/
+.env
+*.sqlite*
+docs/*.png
+__pycache__/
+
+dist/

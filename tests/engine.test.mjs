@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {seed,emptyCommunity,suggest,forecast,allocate,simulate,matching,metrics} from '../public/engine.js';
+test('computer scenario combines separate compatible items and skill',()=>{let s=seed();let p=suggest(s,'', 'n1');assert.equal(p.contributions.length,4);assert.equal(p.missing.length,0);assert.deepEqual(p.contributions.map(c=>c.resourceId),['laptop','monitor','keyboard','repair']);});
+test('missing computer part is surfaced',()=>{let s=seed();s.resources=s.resources.filter(r=>r.id!=='monitor');let p=suggest(s,'computer');assert.equal(p.missing.length,1);assert.equal(p.missing[0].role,'Compatible monitor');});
+test('ride scenario respects disclosed route and date',()=>{let s=seed();assert.equal(suggest(s,'','n2').contributions[0].resourceId,'ride');s.resources.find(r=>r.id==='ride').tags=['ride','monday'];assert.equal(suggest(s,'Friday Riverside clinic').missing.length,1);});
+test('books shortage remains explicit, not fabricated',()=>{let p=suggest(seed(),'','n3');assert.equal(p.contributions.reduce((a,b)=>a+b.quantity,0),15);assert.equal(p.missing[0].quantity,25);});
+test('forecast is calculated and flags insufficient data',()=>{let f=forecast(seed());assert(f.available);assert.equal(f.supply,15);assert(f.shortage>=0);assert.equal(forecast(emptyCommunity('test','test')).available,false);});
+test('allocation never exceeds supply or demand and fairness is bounded',()=>{let req=[{id:'a',quantity:9,urgency:4,created:'2'},{id:'b',quantity:7,urgency:2,created:'1'}];for(let q=0;q<=20;q++){let r=allocate(req,q);assert(r.fulfilled<=q);assert(r.fulfilled<=16);assert(r.fairness>=0&&r.fairness<=1);assert(r.rows.every(x=>x.allocated<=x.quantity));}});
+test('simulation responds to input and baseline uses identical capacity',()=>{let a=simulate(seed(),{supply:15,demand:40,volunteers:4});let b=simulate(seed(),{supply:25,demand:40,volunteers:4});assert(b.optimized.fulfilled>a.optimized.fulfilled);assert.equal(a.optimized.fulfilled,a.baseline.fulfilled);assert(a.optimized.fairness>a.baseline.fairness);});
+test('search and metrics use available quantities',()=>{let s=seed();assert.equal(matching(s,'monitor')[0].id,'monitor');assert.equal(metrics(s).people,10);s.resources.find(x=>x.id==='monitor').available=0;assert(!matching(s,'monitor').some(x=>x.id==='monitor'));});
