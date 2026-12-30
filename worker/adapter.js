@@ -10,12 +10,12 @@ async function ctxFor(db,sess,mode){if(mode==='real'&&sess.account_id&&sess.comm
 return {s:JSON.parse(sess.demo_state),actor:'you',role:'sandbox',save:async s=>run(db,'UPDATE sessions SET demo_state=? WHERE id=? AND demo_state=?',JSON.stringify(s),sess.id,sess.demo_state)};}
 const accountInfo=async(db,sess)=>{if(!sess.account_id)return null;const a=await first(db,'SELECT id,name,email FROM accounts WHERE id=?',sess.account_id);return a?{...a,communityId:sess.community_id}:null;};
 const limits=new Map();
-const contentType=p=>p.endsWith('.webp')?'image/webp':p.endsWith('.html')?'text/html; charset=utf-8':p.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8';
+const contentType=p=>p.endsWith('.glb')?'model/gltf-binary':p.endsWith('.webp')?'image/webp':p.endsWith('.html')?'text/html; charset=utf-8':p.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8';
 export default {async fetch(req,env){
  const url=new URL(req.url),path=url.pathname;let setCookie=null;
  const json=(status,data)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...(setCookie?{'Set-Cookie':setCookie}:{})}});
  try{
- if(!path.startsWith('/api/')){let p=path==='/'?'/index.html':path;if(Object.hasOwn(BINARY,p))return new Response(Uint8Array.from(atob(BINARY[p]),x=>x.charCodeAt(0)),{headers:{'Content-Type':'image/webp','Cache-Control':'public,max-age=86400','X-Content-Type-Options':'nosniff'}});if(!Object.hasOwn(ASSETS,p)){if(p.includes('.'))return new Response('Not found',{status:404});p='/index.html';}return new Response(ASSETS[p],{headers:{'Content-Type':contentType(p),'Cache-Control':p==='/index.html'?'no-cache':'public,max-age=3600','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});}
+ if(!path.startsWith('/api/')){let p=path==='/'?'/index.html':path;if(Object.hasOwn(BINARY,p))return new Response(Uint8Array.from(atob(BINARY[p]),x=>x.charCodeAt(0)),{headers:{'Content-Type':contentType(p),'Cache-Control':'public,max-age=86400','X-Content-Type-Options':'nosniff'}});if(!Object.hasOwn(ASSETS,p)){if(p.includes('.'))return new Response('Not found',{status:404});p='/index.html';}return new Response(ASSETS[p],{headers:{'Content-Type':contentType(p),'Cache-Control':p==='/index.html'?'no-cache':'public,max-age=3600','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});}
  if(req.method==='POST'&&req.headers.get('Origin')&&new URL(req.headers.get('Origin')).origin!==url.origin)throw fail('Cross-origin write denied.',403);
  const db=env.DB;if(!db)throw fail('Hosted database is not configured.',503);
  const id=req.headers.get('Cookie')?.match(/(?:^|;\s*)kinora=([a-f0-9]{64})(?:;|$)/)?.[1];

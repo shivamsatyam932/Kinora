@@ -26,3 +26,50 @@ body{background:#f8faf7;letter-spacing:-.01em}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
 
 .toast{color:#fff!important}.toast.err{color:#fff!important}
+
+/* Kinora 0.3: immersive architecture and original aerial map */
+.immersive-city .city-heading{top:clamp(104px,16vh,160px);left:clamp(23px,3.4vw,58px);max-width:330px;padding:22px 24px;background:linear-gradient(135deg,#fcfff5ee,#f6fbedbe);border:1px solid #fff9;border-radius:22px;box-shadow:0 12px 38px #223f3030;backdrop-filter:blur(8px)}
+.immersive-city .city-heading h1{font-size:clamp(28px,2.4vw,40px);margin:12px 0 10px;line-height:1.1;letter-spacing:-.045em}
+.immersive-city .city-heading p{font-size:16px;line-height:1.4;margin:0 0 16px;max-width:250px}
+.immersive-city .city-heading .eyebrow{font-size:11px;padding:5px 9px;background:#f7fff0c9}
+.immersive-city .hero-actions{gap:8px}
+.immersive-city .hero-actions .btn{font-size:13px;padding:11px 14px;min-height:39px;white-space:normal}
+.immersive-city .hero-actions svg{width:16px;height:16px}
+.immersive-city .hero-shade{background:linear-gradient(0deg,#315b3520,transparent 16%);pointer-events:none}
+.immersive-city .hero-live{bottom:63px;padding:13px 19px;gap:13px}
+.immersive-city .hero-live div{min-width:86px}
+.immersive-city .hero-live div>span:last-child{font-size:12px}
+.city-container.city-loading{background:#a4b98a url('/photos/meadowbrook-home.webp') center/cover no-repeat}
+.city-container.city-loading canvas{opacity:0}
+.city-container.city-loading:after{content:'Loading interactive neighbourhood…';position:absolute;left:50%;bottom:25%;transform:translateX(-50%);background:#fffffff0;padding:10px 18px;border-radius:20px;font-size:13px;color:#27563e;white-space:nowrap;z-index:3}
+.fallback-photo{background:url('/photos/meadowbrook-home.webp') center/cover no-repeat}
+.map-layout{grid-template-columns:minmax(0,2.35fr) minmax(285px,1fr);align-items:start;gap:20px}
+.map-visual{min-height:0;background:#d3dece;border-radius:22px;isolation:isolate}
+.map-viewport{position:relative;width:100%;overflow:hidden;aspect-ratio:1500/1054;touch-action:pan-y;display:flex;align-items:center;justify-content:center;background:#aab7a3}
+.map-viewport.can-pan{cursor:grab;touch-action:none}
+.map-viewport.dragging{cursor:grabbing}
+.map-stage{width:100%;height:100%;position:relative;transform:translate(var(--map-x,0px),var(--map-y,0px)) scale(var(--map-zoom,1));transform-origin:center;transition:transform .24s cubic-bezier(.2,.75,.25,1)}
+.map-viewport.dragging .map-stage{transition:none}
+.map-image{width:100%;height:100%;display:block;object-fit:fill;user-select:none;pointer-events:none}
+.map-private-label{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,#eff6e9,#d0e4d3);color:#42735a;font-size:18px}
+.map-controls{position:absolute;right:12px;top:12px;display:grid;gap:5px;z-index:6}
+.map-controls .icon-btn{background:#fff;box-shadow:0 4px 13px #213e4230;width:38px;height:38px;color:#28694d}
+.map-pin{z-index:2;display:block;max-width:none;width:34px;height:34px;transform:translate(-50%,-50%) scale(calc(1 / var(--map-zoom,1)));transition:filter .18s}
+.map-pin svg{width:34px;height:34px;padding:6px;background:#fff;border:2px solid #3d9870;color:#287452;box-shadow:0 3px 9px #1c412e61;transition:transform .17s,background .17s}
+.map-pin span{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;opacity:0;font-size:12px;box-shadow:0 2px 12px #183d2d2c;background:#fff;padding:6px 10px;transition:opacity .16s}
+.map-pin:hover,.map-pin:focus-visible,.map-pin.highlighted{z-index:4}
+.map-pin:hover svg,.map-pin:focus-visible svg,.map-pin.highlighted svg{transform:scale(1.17);background:#237652;color:#fff;border-color:#fff}
+.map-pin:hover span,.map-pin:focus-visible span,.map-pin.highlighted span{opacity:1}
+.map-tag{font-size:11px;z-index:5;bottom:11px;left:11px}
+.map-results{padding:14px;max-height:min(660px,calc(100vh - 235px));min-height:330px}
+.map-results h2{font-size:19px;margin:6px 3px 12px}
+.place-result{display:flex;align-items:center;gap:12px;min-height:89px;width:100%;padding:7px;transition:background .15s,border-color .15s;border-radius:12px;text-align:left;border:1px solid transparent;margin-bottom:5px}
+.place-result:hover,.place-result:focus-visible,.place-result.highlighted{background:#eef8ed;border-color:#82bc97;color:#206745}
+.place-photo{width:106px;height:76px;flex:none;border-radius:9px;object-fit:cover}
+.place-copy{min-width:0;flex:1;line-height:1.22}
+.place-result strong{font-size:15px}
+.place-result small{font-size:12px;line-height:1.35}
+.place-modal-photo{width:100%;max-height:230px;object-fit:cover;border-radius:12px}
+@media(max-width:1050px){.map-layout{grid-template-columns:minmax(0,1fr)}.map-results{max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.map-results h2{grid-column:1/-1}.map-viewport{aspect-ratio:1500/1054}}
+@media(max-width:650px){.immersive-city .city-heading{top:108px;left:14px;right:65px;max-width:270px;padding:15px 16px}.immersive-city .city-heading h1{font-size:27px}.immersive-city .city-heading p{font-size:14px}.immersive-city .hero-actions .btn{font-size:12px;padding:9px 11px}.immersive-city .city-tools{top:109px;right:12px}.immersive-city .hero-live{right:12px;left:12px;bottom:50px;padding:12px;justify-content:space-around}.immersive-city .hero-live div{min-width:0}.immersive-city .hero-live div+div{padding-left:12px}.immersive-city .hero-num{font-size:22px}.immersive-city .legend{font-size:10px}.map-layout{gap:10px}.map-results{grid-template-columns:1fr}.map-viewport{aspect-ratio:1.15;}.map-stage{height:auto;aspect-ratio:1500/1054;flex:none}.map-pin,.map-pin svg{width:28px;height:28px}.map-pin svg{padding:4px}.map-tag{font-size:10px;max-width:78%;padding:6px 8px}.map-visual{min-height:0}.map-viewport{min-height:0}.fallback-notice{top:auto;bottom:110px;left:13px;right:13px;max-width:none;padding:10px}}
+@media(prefers-reduced-motion:reduce){.map-stage,.map-pin,.map-pin svg,.map-pin span,.place-result{transition:none}}
