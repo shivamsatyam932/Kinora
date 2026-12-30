@@ -1,0 +1,100 @@
+{
+  "laptop": {
+    "path": "/photos/laptop.webp",
+    "title": "Dell Laptop.jpg",
+    "author": "Allan Kibe",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dell_Laptop.jpg"
+  },
+  "monitor": {
+    "path": "/photos/monitor.webp",
+    "title": "Computer monitor.jpg",
+    "author": "Zzubnik",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Computer_monitor.jpg"
+  },
+  "keyboard": {
+    "path": "/photos/keyboard.webp",
+    "title": "Keyboard with mouse.jpg",
+    "author": "Jreph",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Keyboard_with_mouse.jpg"
+  },
+  "repair": {
+    "path": "/photos/repair.webp",
+    "title": "Laptop hardware.jpg",
+    "author": "Rider Adil",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Laptop_hardware.jpg"
+  },
+  "books": {
+    "path": "/photos/books.webp",
+    "title": "Stack of books.jpg",
+    "author": "Nipunbayas",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stack_of_books.jpg"
+  },
+  "books2": {
+    "path": "/photos/books2.webp",
+    "title": "Stack of Books.jpg",
+    "author": "Heffloaf",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stack_of_Books.jpg"
+  },
+  "ride": {
+    "path": "/photos/ride.webp",
+    "title": "Toyota Land Cruiser 4x4 VX 2005.jpg",
+    "author": "Captainmorlypogi1959",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Land_Cruiser_4x4_VX_2005.jpg"
+  },
+  "tools": {
+    "path": "/photos/tools.webp",
+    "title": "Hand tools.jpg",
+    "author": "M338",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hand_tools.jpg"
+  },
+  "bike": {
+    "path": "/photos/bike.webp",
+    "title": "City Bike.jpg",
+    "author": "Giovanni Buccolieri",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:City_Bike.jpg"
+  },
+  "clothes": {
+    "path": "/photos/clothes.webp",
+    "title": "Down jackets (09-09-2022).jpg",
+    "author": "PaulGorduiz106",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Down_jackets_%2809-09-2022%29.jpg"
+  },
+  "desk": {
+    "path": "/photos/desk.webp",
+    "title": "Standing-desk-with-computer.jpg",
+    "author": "Nelsnelson",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Standing-desk-with-computer.jpg"
+  },
+  "tutor": {
+    "path": "/photos/tutor.webp",
+    "title": "Studying.jpg",
+    "author": "Gnarlycraig",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Studying.jpg"
+  },
+  "lamp": {
+    "path": "/photos/lamp.webp",
+    "title": "Lamp on a Desk, 25.Oktober.2021.jpg",
+    "author": "Alexia Lechner",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lamp_on_a_Desk%2C_25.Oktober.2021.jpg"
+  },
+  "fan": {
+    "path": "/photos/fan.webp",
+    "title": "Table fan.jpg",
+    "author": "DIVYALAKSHWIN",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Table_fan.jpg"
+  }
+}

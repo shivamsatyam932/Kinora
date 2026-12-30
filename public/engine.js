@@ -1,11 +1,12 @@
 // Deterministic, shared decision engine. No model calls are simulated here.
 export const uid=()=>globalThis.crypto?.randomUUID?.() || Math.random().toString(36).slice(2);
-const norm=x=>String(x??"").toLowerCase();
+const norm=x=>String(x??"").normalize('NFKC').toLowerCase();
+const semantic=x=>norm(x).replace(/कंप्यूटर|कम्प्यूटर|लैपटॉप|संगणक/g,' computer laptop ').replace(/किताबें|किताब|पुस्तक|पाठ्यपुस्तक/g,' books textbooks ').replace(/अस्पताल|दवाखाना/g,' hospital clinic ').replace(/सवारी|यात्रा|गाड़ी/g,' ride transport ').replace(/साइकिल/g,' bicycle bike ').replace(/औज़ार|उपकरण/g,' tools ').replace(/कुर्सी/g,' chair ').replace(/मेज़|मेज/g,' desk ').replace(/पंखा/g,' fan ').replace(/जैकेट|कपड़े/g,' jacket clothing ');
 export const categories=['Education','Electronics','Household','Clothing','Tools','Transport','Skills','Food','Furniture','Community spaces','Other'];
 export const places=[
 {id:'h1',name:'Maple House',kind:'Household',x:-31,z:-25},{id:'h2',name:'Willow Court',kind:'Household',x:-12,z:-25},{id:'h3',name:'Cedar House',kind:'Household',x:10,z:-25},{id:'h4',name:'Oak Cottage',kind:'Household',x:29,z:-25},
 {id:'h5',name:'Juniper House',kind:'Household',x:-31,z:-3},{id:'park',name:'Meadow Park',kind:'Park',x:-12,z:-3},{id:'h6',name:'Harbor House',kind:'Household',x:10,z:-3},{id:'h7',name:'Birch Apartments',kind:'Household',x:29,z:-3},
-{id:'school',name:'Brighton Learning Centre',kind:'School',x:-31,z:21},{id:'h8',name:'Rose Cottage',kind:'Household',x:-12,z:21},{id:'hub',name:'Neighbourhood Hub',kind:'Community centre',x:10,z:21},{id:'h9',name:'Elm House',kind:'Household',x:29,z:21}];
+{id:'school',name:'Brighton Learning Centre',kind:'School',x:-31,z:21},{id:'h8',name:'Rose Cottage',kind:'Household',x:-12,z:21},{id:'hub',name:'Neighbourhood Hub',kind:'Community centre',x:10,z:21},{id:'h9',name:'Elm House',kind:'Household',x:29,z:21},{id:'clinic',name:'Riverside Clinic',kind:'Clinic',x:51,z:-18},{id:'market',name:'Meadow Market',kind:'Shop',x:51,z:16}];
 const ppl=[['maya','Maya Patel','h1','MP','#dbeafe'],['arjun','Arjun Mehta','h2','AM','#fce7f3'],['leah','Leah Turner','h3','LT','#e0e7ff'],['noah','Noah Kim','h4','NK','#ccfbf1'],['sara','Sara Ahmed','h5','SA','#fef3c7'],['dev','Dev Sharma','h6','DS','#e0f2fe'],['aisha','Aisha Khan','h7','AK','#f3e8ff'],['oliver','Oliver Chen','h8','OC','#dcfce7'],['mina','Mina Das','h9','MD','#fee2e2'],['you','You','hub','YO','#dbeafe']];
 export const seed=()=>({name:'Meadowbrook',city:'International demo neighbourhood',demo:true,people:ppl.map(([id,name,place,initials,color])=>({id,name,place,initials,color,consent:true})),resources:[
 ['laptop','Laptop • damaged display','Electronics','arjun',1,'Working HDMI output, owner says internal display is damaged.','laptop,computer,hdmi,repair','Offer'],
@@ -22,10 +23,10 @@ export const seed=()=>({name:'Meadowbrook',city:'International demo neighbourhoo
 ['desk','Study desk','Furniture','leah',1,'Solid wooden desk.','desk,furniture,study','Offer'],
 ['lamp','LED desk lamp','Household','aisha',2,'Working lamp with cable.','lamp,study,electric','Offer'],
 ['fan','Portable fan','Household','mina',2,'Two working fans.','fan,summer,household','Lend']
-].map(([id,title,category,owner,quantity,description,tags,mode])=>({id,title,category,owner,quantity,available:quantity,description,tags:tags.split(','),mode,created:'2026-12-29T09:00:00Z'})),
+].map(([id,title,category,owner,quantity,description,tags,mode])=>({id,title,category,owner,quantity,available:quantity,description,tags:tags.split(','),mode,...(id==='ride'?{routeFrom:'Midtown',routeTo:'Riverside clinic',travelDay:'Friday',travelTime:'09:30'}:{}),created:'2026-12-29T09:00:00Z'})),
 needs:[
 {id:'n1',title:'A computer for college coursework',description:'Need a usable computer for programming and classes. A repaired or borrowed setup works.',category:'Electronics',quantity:1,urgency:4,owner:'sara',status:'Open',created:'2026-12-29T09:00:00Z'},
-{id:'n2',title:'Ride to Riverside clinic',description:'Non-emergency scheduled appointment Friday at 10:00, Midtown to Riverside clinic.',category:'Transport',quantity:1,urgency:4,owner:'mina',status:'Open',created:'2026-12-29T10:00:00Z'},
+{id:'n2',title:'Ride to Riverside clinic',description:'Non-emergency scheduled appointment Friday at 10:00, Midtown to Riverside clinic.',category:'Transport',quantity:1,urgency:4,owner:'mina',status:'Open',routeFrom:'Midtown',routeTo:'Riverside clinic',travelDay:'Friday',travelTime:'10:00',created:'2026-12-29T10:00:00Z'},
 {id:'n3',title:'Textbooks for the new term',description:'40 students need suitable school textbooks.',category:'Education',quantity:40,urgency:3,owner:'maya',status:'Open',created:'2026-12-28T11:00:00Z'},
 {id:'n4',title:'Borrow a household toolkit',description:'Need a toolkit for a weekend furniture repair.',category:'Tools',quantity:1,urgency:2,owner:'noah',status:'Open',created:'2026-12-29T11:00:00Z'},
 {id:'n5',title:'Winter jackets for the youth club',description:'Looking for clean jackets, assorted sizes.',category:'Clothing',quantity:6,urgency:3,owner:'aisha',status:'Open',created:'2026-12-29T12:00:00Z'},
@@ -36,28 +37,32 @@ plans:[],messages:[],events:[],reservations:[],reports:[],scenarios:[],preferenc
 export const emptyCommunity=(name,city)=>({name,city,demo:false,people:[],resources:[],needs:[],history:[],campaigns:[],plans:[],messages:[],events:[],reservations:[],reports:[],scenarios:[],preferences:{language:'en',motion:true},created:new Date().toISOString()});
 export const person=(s,id)=>s.people.find(x=>x.id===id)||{name:'Community member',initials:'CM',color:'#e2e8f0',place:'hub'};
 export const available=s=>s.resources.filter(r=>r.available>0);
-const words=s=>norm(s).split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2 && !['the','and','for','with','need','want','please','looking','have','some','can','give'].includes(w));
+const words=s=>semantic(s).split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2 && !['the','and','for','with','need','want','please','looking','have','some','can','give'].includes(w));
 const score=(r,query)=>{let q=words(query),t=norm([r.title,r.description,r.category,...r.tags].join(' '));return q.reduce((a,b)=>a+(t.includes(b)?1:0),0)};
 export function matching(s,query,category){
- return available(s).filter(r=>!category||r.category===category).map(r=>({...r,score:score(r,query)})).filter(r=>!query||r.score>0||r.category===category).sort((a,b)=>b.score-a.score||b.available-a.available);
+ return available(s).filter(r=>!category||r.category===category).map(r=>({...r,score:score(r,query)})).filter(r=>!query||r.score>0||(!words(query).length&&r.category===category)).sort((a,b)=>b.score-a.score||b.available-a.available);
 }
 export function suggest(s,query,needId){
- const need=s.needs.find(n=>n.id===needId);const q=norm([query,need?.title,need?.description].join(' '));
- const list=available(s); let title, requirements=[],explanation=[],kind='Direct match';
+ const need=s.needs.find(n=>n.id===needId);const q=semantic([query,need?.title,need?.description].join(' '));
+ const list=available(s).filter(r=>s.demo||!need||r.owner!==need.owner); let title, requirements=[],explanation=[],kind='Direct match';
  if(/computer|laptop|programming|कंप्यूटर|लैपटॉप/.test(q)){
   title='Build a workable study computer';kind='Collective solution';
-  const get=t=>list.find(r=>r.tags.includes(t));
+  const get=t=>list.find(r=>r.tags.includes(t)&&r.category==='Electronics');
   const laptop=get('laptop'), monitor=get('monitor'), keyboard=get('keyboard'), repair=list.find(r=>r.category==='Skills'&&r.tags.includes('repair')&&r.tags.includes('computer'));
   requirements=[['Computer',laptop],['Compatible monitor',monitor],['Input accessories',keyboard],['Safety / compatibility check',repair]];
   const compatibility=!!laptop&&!!monitor&&laptop.tags.includes('hdmi')&&monitor.tags.includes('hdmi');
   explanation=['Separate contributions can form a usable study setup.','Confirm HDMI input/output and USB connections, power cables, actual condition and a volunteer inspection before handover.',compatibility?'The listed laptop and monitor both advertise HDMI; physical verification is still required.':'Compatibility is unverified; collect specifications first.'];
  }else if(/ride|transport|clinic|hospital|अस्पताल|यात्रा/.test(q)){
   title='Coordinate a voluntary clinic ride';kind='Hidden opportunity';
-  const r=list.find(x=>x.category==='Transport'&&x.tags.includes('ride')&&(/riverside|clinic/.test(q)?x.tags.includes('riverside')||x.tags.includes('clinic'):true)&&(/friday/.test(q)?x.tags.includes('friday'):true));
+  const to=norm(need?.routeTo),from=norm(need?.routeFrom),day=norm(need?.travelDay),at=need?.travelTime;
+  const minutes=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||'');return m?Number(m[1])*60+Number(m[2]):null};
+  const r=list.find(x=>{if(x.category!=='Transport'||!x.tags.includes('ride')||!person(s,x.owner).consent&&!s.demo)return false;
+    if(x.routeTo||to){if(!to||!from||!day||!at||!x.routeTo||!x.routeFrom||!x.travelDay||!x.travelTime)return false;if(norm(x.routeTo)!==to||norm(x.routeFrom)!==from||norm(x.travelDay)!==day)return false;const a=minutes(at),b=minutes(x.travelTime);return a!==null&&b!==null&&a>=b&&a-b<=120}
+    return s.demo&&(/riverside|clinic/.test(q)?x.tags.includes('riverside')||x.tags.includes('clinic'):true)&&(/friday/.test(q)?x.tags.includes('friday'):true);});
   requirements=[['Route-compatible volunteer',r]];
   explanation=['Match only voluntarily disclosed route and time information. Check both people’s availability and consent.','This is a non-emergency ride proposal; do not use it for emergency medical transportation.'];
  }else{
-  title=need?.title||query||'Resource match';const matches=matching(s,q,need?.category);let remaining=need?.quantity||1;
+  title=need?.title||query||'Resource match';const matches=matching({...s,resources:list},q,need?.category);let remaining=need?.quantity||1;
   for(const r of matches){if(remaining<=0)break;const n=Math.min(remaining,r.available);requirements.push([r.title,r,n]);remaining-=n;}
   if(remaining>0)requirements.push(['Remaining unmet quantity',null,remaining]);
   explanation=['Matches use category, keyword relevance and available quantities. Resource condition and suitability must be confirmed by participants.'];

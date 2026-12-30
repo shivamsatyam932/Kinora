@@ -1,0 +1,48 @@
+
+> kinora@0.2.0 test
+> node --test tests/*.test.mjs
+
+▶ persistent sandbox workflow and security boundaries
+  ✔ resource offer persists and sessions are isolated (14.390105ms)
+  ✔ reservation prevents double allocation and return restores stock (12.384009ms)
+  ✔ collective solution runs through consent and completion (15.499115ms)
+  ✔ declined contributor triggers alternate draft (9.98354ms)
+  ✔ campaign requires approval; caps contributions (10.148208ms)
+  ✔ unconfigured AI explicit failure; reset works (5.308698ms)
+  ✔ authenticated community isolation and ownership (126.407823ms)
+✔ persistent sandbox workflow and security boundaries (272.194425ms)
+✔ computer scenario combines separate compatible items and skill (3.586589ms)
+✔ missing computer part is surfaced (0.556733ms)
+✔ ride scenario respects disclosed route and date (0.800061ms)
+✔ books shortage remains explicit, not fabricated (0.943809ms)
+✔ forecast is calculated and flags insufficient data (0.482691ms)
+✔ allocation never exceeds supply or demand and fairness is bounded (1.463956ms)
+✔ simulation responds to input and baseline uses identical capacity (8.636556ms)
+✔ search and metrics use available quantities (0.526698ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 424.625692
+▶ persistent sandbox workflow and security boundaries
+  ✔ resource offer persists and sessions are isolated (5.207885ms)
+  ✔ reservation prevents double allocation and return restores stock (3.821004ms)
+  ✔ collective solution runs through consent and completion (6.521713ms)
+  ✔ declined contributor triggers alternate draft (4.027558ms)
+  ✔ campaign requires approval; caps contributions (2.187613ms)
+  ✔ unconfigured AI explicit failure; reset works (1.480532ms)
+  ✔ authenticated community isolation and ownership (37.15475ms)
+✔ persistent sandbox workflow and security boundaries (77.133831ms)
+✔ hosted assets and 3D import map (2.812478ms)
+✔ automatic request matching, explicit notification, scheduling and photo storage (15.143958ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 222.29408

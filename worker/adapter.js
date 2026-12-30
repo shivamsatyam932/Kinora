@@ -9,17 +9,19 @@ async function cmp(pw,h){const v=await hash(pw,h.split(':')[0]);let z=v.length^h
 async function ctxFor(db,sess,mode){if(mode==='real'&&sess.account_id&&sess.community_id){const c=await first(db,'SELECT c.state,c.invite,m.role FROM communities c JOIN memberships m ON c.id=m.community_id WHERE c.id=? AND m.account_id=?',sess.community_id,sess.account_id);if(c)return {s:JSON.parse(c.state),actor:sess.account_id,role:c.role,invite:c.role==='owner'?c.invite:null,save:async s=>run(db,'UPDATE communities SET state=? WHERE id=? AND state=?',JSON.stringify(s),sess.community_id,c.state)};}
 return {s:JSON.parse(sess.demo_state),actor:'you',role:'sandbox',save:async s=>run(db,'UPDATE sessions SET demo_state=? WHERE id=? AND demo_state=?',JSON.stringify(s),sess.id,sess.demo_state)};}
 const accountInfo=async(db,sess)=>{if(!sess.account_id)return null;const a=await first(db,'SELECT id,name,email FROM accounts WHERE id=?',sess.account_id);return a?{...a,communityId:sess.community_id}:null;};
-const contentType=p=>p.endsWith('.html')?'text/html; charset=utf-8':p.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8';
+const limits=new Map();
+const contentType=p=>p.endsWith('.webp')?'image/webp':p.endsWith('.html')?'text/html; charset=utf-8':p.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8';
 export default {async fetch(req,env){
  const url=new URL(req.url),path=url.pathname;let setCookie=null;
  const json=(status,data)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...(setCookie?{'Set-Cookie':setCookie}:{})}});
  try{
- if(!path.startsWith('/api/')){let p=path==='/'?'/index.html':path;if(!Object.hasOwn(ASSETS,p)){if(p.includes('.'))return new Response('Not found',{status:404});p='/index.html';}return new Response(ASSETS[p],{headers:{'Content-Type':contentType(p),'Cache-Control':p==='/index.html'?'no-cache':'public,max-age=3600','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});}
+ if(!path.startsWith('/api/')){let p=path==='/'?'/index.html':path;if(Object.hasOwn(BINARY,p))return new Response(Uint8Array.from(atob(BINARY[p]),x=>x.charCodeAt(0)),{headers:{'Content-Type':'image/webp','Cache-Control':'public,max-age=86400','X-Content-Type-Options':'nosniff'}});if(!Object.hasOwn(ASSETS,p)){if(p.includes('.'))return new Response('Not found',{status:404});p='/index.html';}return new Response(ASSETS[p],{headers:{'Content-Type':contentType(p),'Cache-Control':p==='/index.html'?'no-cache':'public,max-age=3600','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});}
  if(req.method==='POST'&&req.headers.get('Origin')&&new URL(req.headers.get('Origin')).origin!==url.origin)throw fail('Cross-origin write denied.',403);
  const db=env.DB;if(!db)throw fail('Hosted database is not configured.',503);
  const id=req.headers.get('Cookie')?.match(/(?:^|;\s*)kinora=([a-f0-9]{64})(?:;|$)/)?.[1];
  let sess=id&&await first(db,'SELECT * FROM sessions WHERE id=? AND expires>?',id,Date.now());
  if(!sess){let id=randomHex(32);sess={id,account_id:null,community_id:null,demo_state:JSON.stringify(seed()),expires:Date.now()+604800000};await run(db,'INSERT INTO sessions VALUES(?,NULL,NULL,?,?)',id,sess.demo_state,sess.expires);setCookie=cookieHeader(id);}
+ const now=Date.now();const bucket=limits.get(sess.id)||{until:now+60000,n:0};if(now>bucket.until){bucket.until=now+60000;bucket.n=0}if(++bucket.n>180)throw fail('Too many requests. Retry shortly.',429);limits.set(sess.id,bucket);if(limits.size>5000)for(const [k,v] of limits){if(v.until<now||limits.size>5000)limits.delete(k);if(limits.size<4000)break;}
  const mode=url.searchParams.get('mode')||'demo';
  if(path==='/api/state'&&req.method==='GET'){const ctx=await ctxFor(db,sess,mode);return json(200,{state:filtered(ctx.s,ctx.actor),actor:ctx.actor,role:ctx.role,account:await accountInfo(db,sess),invite:ctx.invite,ai:false});}
  if(req.method!=='POST')throw fail('Not found.',404);
