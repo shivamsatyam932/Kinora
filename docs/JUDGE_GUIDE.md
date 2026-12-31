@@ -1,5 +1,5 @@
 # Kinora — five-minute judge walkthrough
-Open https://kinora-community.sandyelm16384.chatgpt.site/?demo=1 once judge access is approved. This is the actual Kinora app, not a second site: the same frontend, server mutation code, algorithms and interactions run against a session-isolated fictional dataset. No Kinora account needed. The **Demo** button in the header opens quick actions and reset. Seeded people, place images and demand figures are illustrative; enter fictional details only. The hosted website is owner-only until separately approved and tested from an external browser.
+Open https://kinora-community.sandyelm16384.chatgpt.site/?demo=1. This is the actual Kinora app, not a second site: the same frontend, server mutation code, algorithms and interactions run against a session-isolated fictional dataset. No Kinora account needed. The **Demo** button in the header opens quick actions and reset. Seeded people, place images and demand figures are illustrative; enter fictional details only. The hosted website is public; no account is required.
 
 ## Main sequence (about five minutes)
 1. **Home (20 sec).** Observe the living neighbourhood, data counters and primary actions. On devices without WebGL, the original rendered fallback and working Explore map are available.
@@ -15,6 +15,5 @@ Open https://kinora-community.sandyelm16384.chatgpt.site/?demo=1 once judge acce
 - Home → I need something: type a need, choose category, quantity, urgency, description, choose notify or not, publish. Verify automatic plan and consent messages. Try unavailable quantity, a declined contribution, or a duplicate reservation; errors and missing items must be visible.
 - Explore → Nearby:14 fictional locations; select pins/sidebar cards, open details, zoom and filter. Search Riverside. Associated resources are calculated from current stock. No live GPS.
 - Community → People, Messages, Campaigns; send a fictional in-app message and refresh to verify persistence. Activity/impact reflect recorded events. Account → Settings allows language/motion/consent and demo reset. Hindi is partial.
-- Photo identification: Exchange → List with a photo. A hosted model is unconfigured; manual listing remains possible. Never claim live vision.
-- New browser session should have fresh seed state. Independent API cookie sessions and real-member boundaries were verified on both backends; independent internet judge access is pending publication approval.
+- New browser session should have fresh seed state. Independent API cookie sessions and real-member boundaries were verified on both backends; the public site was verified with independent anonymous clients.
 - To demo real mode, use local test accounts and invitation code. Never share genuine personal details.

@@ -22,7 +22,7 @@ export default {async fetch(req,env){
  if(!sess){const ip=req.headers.get('CF-Connecting-IP');if(ip)throttle('new:'+ip,60);let id=randomHex(32);sess={id,account_id:null,community_id:null,demo_state:JSON.stringify(seed()),expires:Date.now()+604800000};await run(db,'INSERT INTO sessions VALUES(?,NULL,NULL,?,?)',id,sess.demo_state,sess.expires);setCookie=cookieHeader(id);}
  throttle('session:'+sess.id,180);
  const mode=url.searchParams.get('mode')||'demo';if(!['demo','real'].includes(mode))throw fail('Unknown workspace mode.');
- if(path==='/api/state'&&req.method==='GET'){const ctx=await ctxFor(db,sess,mode);return json(200,{state:filtered(ctx.s,ctx.actor),actor:ctx.actor,role:ctx.role,account:await accountInfo(db,sess),invite:ctx.invite,ai:false});}
+ if(path==='/api/state'&&req.method==='GET'){const ctx=await ctxFor(db,sess,mode);return json(200,{state:filtered(ctx.s,ctx.actor),actor:ctx.actor,role:ctx.role,account:await accountInfo(db,sess),invite:ctx.invite});}
  if(req.method!=='POST')throw fail('Not found.',404);
  if(!/^application\/json(?:;|$)/i.test(req.headers.get('Content-Type')||''))throw fail('Expected application/json.',415);
  if(Number(req.headers.get('Content-Length'))>7*1024*1024)throw fail('Upload too large.',413);const raw=await req.text();if(raw.length>7*1024*1024)throw fail('Upload too large.',413);let a;try{a=JSON.parse(raw||'{}')}catch{throw fail('Invalid JSON.')}if(!a||typeof a!=='object'||Array.isArray(a))throw fail('Expected a JSON object.');
@@ -40,8 +40,6 @@ export default {async fetch(req,env){
  }
  if(path==='/api/reset'){if(mode!=='demo')throw fail('Reset is available only in demo mode.',403);await run(db,'UPDATE sessions SET demo_state=? WHERE id=?',JSON.stringify(seed()),sess.id);return json(200,{ok:true});}
  if(path==='/api/action'){for(let i=0;i<5;i++){const fresh=await first(db,'SELECT * FROM sessions WHERE id=? AND expires>?',sess.id,Date.now());if(!fresh)throw fail('Session changed. Refresh.',409);const ctx=await ctxFor(db,fresh,mode);if(mode==='real'&&ctx.s.demo)throw fail('Join a real community first.',403);mutate(ctx,a);const result=await ctx.save(ctx.s);if(result.meta.changes)return json(200,{state:filtered(ctx.s,ctx.actor)});}throw fail('Concurrent update. Try again.',409);}
- if(path==='/api/vision'){if(!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(a.image||'')||a.image.length>6000000)throw fail('Only PNG/JPEG/WebP up to 4 MB supported.');throw fail('No external AI provider configured. Use manual entry.',503);}
- if(path==='/api/assistant')throw fail('No external AI provider configured. Use the deterministic planner.',503);
  throw fail('Not found.',404);
  }catch(e){if(!e.status)console.error('Kinora request failed:',e.message);return json(e.status||500,{error:e.status?e.message:'Server error.'})}
 }};
