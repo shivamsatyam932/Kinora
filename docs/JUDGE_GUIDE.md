@@ -1,5 +1,5 @@
 # Kinora — five-minute judge walkthrough
-Open https://kinora-community.sandyelm16384.chatgpt.site once judge access is approved. The site opens directly to an isolated sandbox; no Kinora account is needed. All people, resource photos and demand figures are illustrative. The private website currently requires the owner's access; publish only after authorization and test a fresh external session.
+Open https://kinora-community.sandyelm16384.chatgpt.site/?demo=1 once judge access is approved. This is the actual Kinora app, not a second site: the same frontend, server mutation code, algorithms and interactions run against a session-isolated fictional dataset. No Kinora account needed. The **Demo** button in the header opens quick actions and reset. Seeded people, place images and demand figures are illustrative; enter fictional details only. The hosted website is owner-only until separately approved and tested from an external browser.
 
 ## Main sequence (about five minutes)
 1. **Home (20 sec).** Observe the living neighbourhood, data counters and primary actions. On devices without WebGL, the original rendered fallback and working Explore map are available.
@@ -8,7 +8,7 @@ Open https://kinora-community.sandyelm16384.chatgpt.site once judge access is ap
 4. **Campaign (50 sec).** Explore → Upcoming needs. Initial historical demonstration forecasts expected demand 36, current supply 15, shortage 21, illustrative error range 27–45. Prepare collection campaign → Save campaign draft → Approve & launch → Record contribution → enter 21 → Record. Verify 21/21 and Completed. The campaign records confirmed counts, not real donations or model-driven predictions of real people.
 5. **Fair allocation (45 sec).** Explore → What-if. With 100 households, 15 items, demand 40, 4 volunteers, balanced policy: 15 items distributed 7/16, 5/14, 3/10; Jain's index 0.977 versus FIFO 0.544 with the same 15 items. FIFO fully serves one group; balanced serves fractions more evenly. Change supply to 25 → Run scenario → Save scenario. No inventory changes in simulation.
 6. **Conflict check (35 sec).** Exchange → Household toolkit → Request this resource. The single item becomes unavailable, preventing a second booking. Under Reservations & handovers, Simulate approval → Confirm handover → Confirm return. Availability returns to one.
-7. Reset: Account and community → Settings → Reset demo → confirm. Go Home.
+7. Reset: header **Demo** → Reset demo → confirm. Home shows 35 available units, 6 open requests and 0 completed solutions; only your session is reset.
 
 ## Extended test
 - Exchange → Offer something: resource name, category, sharing type (Offer/Lend/Exchange/Volunteer), quantity, condition, specifications, actual description, optional photo. Publish; locate listing using search; Details → Edit, Save changes, Remove. Photo upload up to 3 compressed photos; resource photos do not imply working condition.
@@ -16,5 +16,5 @@ Open https://kinora-community.sandyelm16384.chatgpt.site once judge access is ap
 - Explore → Nearby:14 fictional locations; select pins/sidebar cards, open details, zoom and filter. Search Riverside. Associated resources are calculated from current stock. No live GPS.
 - Community → People, Messages, Campaigns; send a fictional in-app message and refresh to verify persistence. Activity/impact reflect recorded events. Account → Settings allows language/motion/consent and demo reset. Hindi is partial.
 - Photo identification: Exchange → List with a photo. A hosted model is unconfigured; manual listing remains possible. Never claim live vision.
-- New browser session should have fresh seed state. Two independent API cookie sessions were verified; independent internet judge access is pending publication approval.
+- New browser session should have fresh seed state. Independent API cookie sessions and real-member boundaries were verified on both backends; independent internet judge access is pending publication approval.
 - To demo real mode, use local test accounts and invitation code. Never share genuine personal details.

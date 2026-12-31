@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {judgeFlows} from './judge-flows.mjs';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
@@ -67,3 +68,5 @@ test('broader judge workflows: edit/delete, malformed input, matching, campaign 
  assert.equal((await c('state')).state.needs.find(n=>n.id==='n2').status,'Resolved');
  await c('reset',{});assert.equal((await c('state')).state.needs.find(n=>n.id==='n2').status,'Open');
 });
+
+test('final judge isolation and genuine participant workflow',async t=>{await judgeFlows(client,t)});

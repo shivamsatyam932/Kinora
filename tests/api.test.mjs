@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {judgeFlows} from './judge-flows.mjs';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {mkdtempSync,rmSync} from 'node:fs';
@@ -18,4 +19,5 @@ test('persistent sandbox workflow and security boundaries',async t=>{await ready
  await t.test('unconfigured AI explicit failure; reset works',async()=>{assert.equal((await c('vision',{image:'data:image/png;base64,AAAA'})).status,503);assert.equal((await c('action',{type:'offer',title:'Firearm',category:'Other',quantity:1})).status,400);await c('reset',{});assert.equal((await c('state')).state.resources.length,base)});
  await t.test('authenticated community isolation and ownership',async()=>{let a=client(),b=client();assert.equal((await a('action',{type:'offer',title:'A',category:'Other',quantity:1},'real')).status,403);await a('auth',{action:'signup',name:'Alice',email:'a@example.invalid',password:'test-password-123'});await a('auth',{action:'create',name:'A community',city:'Sample'});let s=await a('state',undefined,'real');assert.equal(s.state.demo,false);let invite=s.invite;assert(invite);let r=await a('action',{type:'offer',title:'Alice book',category:'Education',quantity:1},'real');let id=r.state.resources[0].id;await b('auth',{action:'signup',name:'Bob',email:'b@example.invalid',password:'test-password-456'});assert.equal((await b('state',undefined,'real')).state.demo,true);await b('auth',{action:'join',invite});let s2=await b('state',undefined,'real');assert.equal(s2.state.resources[0].id,id);assert.equal(s2.invite,null);assert.equal((await b('action',{type:'remove',id},'real')).status,403);assert.equal((await b('action',{type:'message',to:s.actor,text:'Hello'},'real')).status,403);});
 });
+test('final judge isolation and genuine participant workflow',async t=>{await ready;await judgeFlows(client,t)});
 test.after(()=>{proc.kill();try{rmSync(directory,{recursive:true,force:true})}catch{}});

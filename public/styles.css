@@ -75,3 +75,9 @@ body{background:#f8faf7;letter-spacing:-.01em}
 @media(prefers-reduced-motion:reduce){.map-stage,.map-pin,.map-pin svg,.map-pin span,.place-result{transition:none}}
 
 .modal-feedback[hidden]{display:none!important}.modal-feedback{margin:12px 0;color:#8f3333!important}button:disabled{cursor:not-allowed;opacity:.65}
+
+/* A compact, persistent workspace indicator; keeps the existing floating navigation. */
+.workspace-pill{display:inline-flex!important;align-items:center;gap:6px;padding:8px 10px;border:1px solid #dce9e1;border-radius:999px;background:#f5faf7;cursor:pointer;max-width:145px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
+.workspace-pill span:last-child{overflow:hidden;text-overflow:ellipsis}.workspace-pill .green-dot{width:7px;height:7px;flex:none}.workspace-pill:focus-visible{outline:2px solid #22815b;outline-offset:3px}.judge-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}.judge-quick .btn{justify-content:flex-start;white-space:normal}
+@media(max-width:780px){.workspace-pill{max-width:76px;font-size:11px;padding:7px 8px;gap:4px}.head-actions{gap:5px}}
+@media(max-width:380px){.head-actions .icon-btn{width:31px;height:31px}.wordmark{font-size:24px}.workspace-pill{padding:6px;max-width:62px}.workspace-pill .green-dot{display:none}.judge-quick{grid-template-columns:1fr}}
