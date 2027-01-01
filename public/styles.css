@@ -81,3 +81,41 @@ body{background:#f8faf7;letter-spacing:-.01em}
 .workspace-pill span:last-child{overflow:hidden;text-overflow:ellipsis}.workspace-pill .green-dot{width:7px;height:7px;flex:none}.workspace-pill:focus-visible{outline:2px solid #22815b;outline-offset:3px}.judge-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}.judge-quick .btn{justify-content:flex-start;white-space:normal}
 @media(max-width:780px){.workspace-pill{max-width:76px;font-size:11px;padding:7px 8px;gap:4px}.head-actions{gap:5px}}
 @media(max-width:380px){.head-actions .icon-btn{width:31px;height:31px}.wordmark{font-size:24px}.workspace-pill{padding:6px;max-width:62px}.workspace-pill .green-dot{display:none}.judge-quick{grid-template-columns:1fr}}
+
+/* Mobile navigation only: all four destinations fit without horizontal scrolling. */
+@media (max-width: 780px) {
+  .floating-header .primary-navs {
+    flex: 0 0 100%; min-width: 0; width: 100%;
+    display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 2px; padding: 3px;
+  }
+  .floating-header .primary-nav {
+    min-width: 0; min-height: 44px; width: 100%;
+    flex-direction: column; gap: 2px; padding: 4px 1px;
+    font-size: clamp(11px,3.05vw,14px); line-height: 1.15;
+    white-space: normal;
+  }
+  .floating-header .primary-nav svg { flex: none; width: 16px; height: 16px; }
+  .floating-header .primary-nav span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  /* Only the four Community subtabs; Exchange and Explore are unchanged. */
+  .subnav:has(> button[data-nav="communityHome"]) {
+    display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 0; min-width: 0; max-width: 100%; overflow: visible;
+  }
+  .subnav:has(> button[data-nav="communityHome"]) > button {
+    min-width: 0; min-height: 44px; padding: 8px 2px;
+    font-size: clamp(11px,3.4vw,15px); line-height: 1.2;
+    white-space: normal; overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 380px) {
+  .floating-header .primary-navs { grid-template-columns: minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.2fr); }
+  /* Keep the existing brand and account controls on the same row on small phones. */
+  .floating-header { gap: 6px; padding: 9px; }
+  .floating-header .wordmark { gap: 5px; font-size: 22px; padding-right: 0; }
+  .floating-header .logo-orb { width: 28px; height: 28px; }
+  .floating-header .head-actions { gap: 4px; min-width: 0; }
+  .floating-header .head-actions .icon-btn { min-width: 30px; min-height: 30px; width: 30px; height: 30px; padding: 5px; }
+  .floating-header .profile-button .avatar { width: 26px; height: 26px; }
+  .floating-header .workspace-pill { max-width: 53px; padding: 5px; }
+}
